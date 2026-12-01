@@ -214,6 +214,9 @@
 }
 
 /* ---------- Sidebar ---------- */
+.owner-note { margin-bottom: .9rem; font-size: .9rem; }
+.side-card .btn-primary { width: 100%; }
+
 .side {
     position: sticky;
     top: 5rem;

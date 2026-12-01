@@ -181,6 +181,15 @@
             </div>
 
             <aside class="side">
+                @if (Auth.IsSignedIn && IsOwner(c))
+                {
+                    <section class="card side-card">
+                        <h3>Your listing</h3>
+                        <p class="muted owner-note">You listed this court. Only you can see this box.</p>
+                        <a class="btn btn-primary" href="owner/courts/@c.Id/edit">Edit this court</a>
+                    </section>
+                }
+
                 <section class="card side-card">
                     <h3>Book this court</h3>
                     @if (d.BookingLinks.Count == 0)
