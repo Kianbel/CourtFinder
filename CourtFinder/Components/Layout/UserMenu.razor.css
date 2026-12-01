@@ -30,8 +30,7 @@
 }
 
 @media (max-width: 640px) {
-    .name,
-    .signin {
+    .name {
         display: none;
     }
 }

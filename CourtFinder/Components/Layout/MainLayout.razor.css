@@ -80,12 +80,31 @@
 }
 
 @media (max-width: 640px) {
-    .nav { gap: 1rem; }
-    .nav-links { display: none; }
+    .nav {
+        flex-wrap: wrap;
+        height: auto;
+        gap: .4rem 1rem;
+        padding-block: .6rem;
+    }
+
     .nav-actions {
+        order: 2;
+        margin-left: auto;
         display: flex;
         align-items: center;
-        gap: .5rem;
+        gap: .4rem;
+    }
+
+    .nav-actions ::deep .btn {
+        padding: .45rem .85rem;
+        font-size: .9rem;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        margin-right: 0;
+        overflow-x: auto;
     }
 }
 

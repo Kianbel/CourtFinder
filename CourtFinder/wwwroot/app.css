@@ -6,11 +6,11 @@
     --surface: #ffffff;
     --ink: #0b1220;
     --ink-2: #475569;
-    --ink-3: #94a3b8;
+    --ink-3: #64748b;
     --line: #e5e7eb;
 
-    --brand: #059669;
-    --brand-700: #047857;
+    --brand: #047857;
+    --brand-700: #065f46;
     --brand-50: #ecfdf5;
     --accent: #f59e0b;
     --danger: #dc2626;
@@ -200,3 +200,24 @@ h1:focus { outline: none; }
     gap: .75rem;
     margin-top: .5rem;
 }
+
+/* ---------- Accessibility ---------- */
+.skip-link {
+    position: absolute;
+    left: .75rem;
+    top: -4rem;
+    z-index: 100;
+    padding: .6rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: top .15s;
+}
+
+.skip-link:focus { top: .75rem; }
+
+main:focus { outline: none; }

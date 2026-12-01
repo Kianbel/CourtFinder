@@ -45,7 +45,7 @@
                 <p class="addr">📍 @c.Address, @c.City@(string.IsNullOrWhiteSpace(c.Province) ? "" : ", " + c.Province)</p>
             </div>
 
-            <a class="score" href="#reviews">
+            <a class="score" href="courts/@Id#reviews">
                 @if (d.AverageRating is null)
                 {
                     <strong>New</strong>
@@ -167,7 +167,7 @@
                                             }
                                             <span class="muted">@r.CreatedAt.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
                                         </div>
-                                        <div class="stars" aria-label="@r.Rating out of 5 stars">@Stars(r.Rating)</div>
+                                        <div class="stars" role="img" aria-label="@r.Rating out of 5 stars">@Stars(r.Rating)</div>
                                         @if (!string.IsNullOrWhiteSpace(r.Comment))
                                         {
                                             <p>@r.Comment</p>

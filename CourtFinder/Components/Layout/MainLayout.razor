@@ -1,4 +1,7 @@
 ﻿@inherits LayoutComponentBase
+@implements IDisposable
+
+<button type="button" class="skip-link" @onclick="FocusMainAsync">Skip to main content</button>
 
 <header class="site-header">
     <div class="container nav">
@@ -16,6 +19,10 @@
         <nav class="nav-links" aria-label="Main">
             <NavLink href="courts">Explore</NavLink>
             <NavLink href="owner/courts/new">List your court</NavLink>
+            @if (Auth.IsSignedIn)
+            {
+                <NavLink href="owner/courts" Match="NavLinkMatch.All">My courts</NavLink>
+            }
         </nav>
 
         <div class="nav-actions">
@@ -24,7 +31,7 @@
     </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1" @ref="mainElement">
     @Body
 </main>
 
@@ -44,9 +51,19 @@
 @code {
     [Inject] private AuthService Auth { get; set; } = default!;
 
+    private ElementReference mainElement;
+
+    protected override void OnInitialized() => Auth.Changed += OnAuthChanged;
+
+    private void OnAuthChanged() => InvokeAsync(StateHasChanged);
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
             await Auth.InitializeAsync();
     }
+
+    private async Task FocusMainAsync() => await mainElement.FocusAsync();
+
+    public void Dispose() => Auth.Changed -= OnAuthChanged;
 }
