@@ -1,4 +1,5 @@
 using CourtFinder.Components;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +21,18 @@ builder.Services.AddScoped<CourtFinder.Services.AuthService>();
 builder.Services.AddScoped<CourtFinder.Services.OwnerCourtService>();
 builder.Services.AddScoped<CourtFinder.Services.ReviewService>();
 
+// Hosts like Render/Azure terminate HTTPS at a reverse proxy and forward plain HTTP to the app.
+// Trust the forwarded headers so the app knows the original scheme/host.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -32,7 +44,11 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithRedirects("/not-found");
 
-app.UseHttpsRedirection();
+// The proxy already enforces HTTPS in production; redirecting here too can cause redirect loops.
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseStaticFiles();
 app.UseAntiforgery();
